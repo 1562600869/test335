@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>本地知识库</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="app">
+        <header class="header">
+            <h1>📚 本地知识库</h1>
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="🔍 搜索笔记...">
+                <div id="searchResults" class="search-results"></div>
+            </div>
+        </header>
+
+        <div class="main">
+            <aside class="sidebar">
+                <div class="sidebar-section">
+                    <button id="newNoteBtn" class="btn btn-primary">+ 新建笔记</button>
+                    <div class="template-buttons">
+                        <button class="btn btn-template" data-template="diary">📅 日记</button>
+                        <button class="btn btn-template" data-template="project">📁 项目</button>
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3>📂 笔记列表</h3>
+                    <div id="noteList" class="note-list"></div>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3>🏷️ 标签云</h3>
+                    <div id="tagCloud" class="tag-cloud"></div>
+                </div>
+            </aside>
+
+            <div class="content">
+                <div id="editorPanel" class="panel">
+                    <div class="panel-header">
+                        <input type="text" id="noteTitle" placeholder="笔记标题">
+                        <div class="panel-actions">
+                            <button id="saveBtn" class="btn btn-small">💾 保存</button>
+                            <button id="deleteBtn" class="btn btn-small btn-danger">🗑️ 删除</button>
+                            <button id="historyBtn" class="btn btn-small">⏳ 历史</button>
+                        </div>
+                    </div>
+                    <div class="editor-wrapper">
+                        <textarea id="editor" placeholder="开始编写笔记...&#10;&#10;使用 [[笔记名]] 创建双向链接&#10;使用 #标签 添加标签"></textarea>
+                        <div id="preview" class="preview"></div>
+                    </div>
+                    <div class="panel-footer">
+                        <div class="backlinks">
+                            <strong>🔗 反向链接：</strong>
+                            <span id="backlinksList"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="graphPanel" class="panel hidden">
+                    <div class="panel-header">
+                        <h3>🗺️ 知识图谱</h3>
+                        <button id="refreshGraph" class="btn btn-small">🔄 刷新</button>
+                    </div>
+                    <canvas id="graphCanvas"></canvas>
+                </div>
+
+                <div id="historyModal" class="modal hidden">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h3>⏳ 版本历史</h3>
+                            <button id="closeHistory" class="btn btn-small">✕</button>
+                        </div>
+                        <div id="historyList" class="history-list"></div>
+                    </div>
+                </div>
+            </div>
+
+            <aside class="right-sidebar">
+                <div class="sidebar-section">
+                    <button id="toggleGraph" class="btn btn-secondary btn-block">🗺️ 图谱视图</button>
+                </div>
+                <div class="sidebar-section">
+                    <h3>📊 统计</h3>
+                    <div id="stats" class="stats">
+                        <div class="stat-item">笔记数: <span id="noteCount">0</span></div>
+                        <div class="stat-item">链接数: <span id="linkCount">0</span></div>
+                        <div class="stat-item">标签数: <span id="tagCount">0</span></div>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
